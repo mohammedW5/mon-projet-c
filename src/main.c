@@ -1,45 +1,62 @@
 #include <stdio.h>
 #include "operations.h"
 
+// Addition
 int addition(int a, int b) {
     return a + b;
 }
 
+// Soustraction
 int soustraction(int a, int b) {
     return a - b;
 }
 
+// Multiplication
 int multiplication(int a, int b) {
     return a * b;
 }
 
+// Division
 float division(int a, int b) {
     if (b == 0) {
-        return 0.0f;
+        return 0;
     }
+
     return (float)a / b;
 }
 
-int main(void) {
-    int x = 70, y = 5;
+int main() {
+    int x = 10, y = 5;
 
-    printf("=== Calculatrice basique ===\n\n");
-    printf("Valeurs initiales: x = %d, y = %d\n\n", x, y);
+    printf("=== Calculatrice basique ===\n");
 
-    printf("Addition: %d + %d = %d\n", x, y, addition(x, y));
-    printf("Soustraction: %d - %d = %d\n", x, y, soustraction(x, y));
-    printf("Multiplication: %d * %d = %d\n", x, y, multiplication(x, y));
+    printf("Addition : %d + %d = %d\n",
+           x, y, addition(x, y));
 
+    printf("Soustraction : %d - %d = %d\n",
+           x, y, soustraction(x, y));
+
+    printf("Multiplication : %d * %d = %d\n",
+           x, y, multiplication(x, y));
+
+    // Test de division
     if (y != 0) {
-        printf("Division: %d / %d = %.2f\n", x, y, division(x, y));
+        printf("Division : %d / %d = %.2f\n",
+               x, y, division(x, y));
     } else {
-        printf("Division: impossible (y == 0)\n ");
+        printf("Erreur : Division par zero impossible\n");
     }
 
-    x = 15;
-    y = 3;
-    printf("\nNouvelles valeurs: x = %d, y = %d\n", x, y);
-    printf("Addition: %d + %d = %d\n", x, y, addition(x, y));
+    // Test avec division par zero
+    y = 0;
+
+    printf("\n=== Test division par zero ===\n");
+
+    if (y != 0) {
+        printf("Resultat : %.2f\n", division(x, y));
+    } else {
+        printf("Erreur : Division par zero impossible\n");
+    }
 
     return 0;
 }
