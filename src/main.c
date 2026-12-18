@@ -33,7 +33,7 @@ int main(void) {
     if (y != 0) {
         printf("Division: %d / %d = %.2f\n", x, y, division(x, y));
     } else {
-        printf("Division: Division par zero impossible\n");
+        printf("Division: impossible (y == 0)\n ");
     }
 
     x = 15;
