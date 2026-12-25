@@ -22,6 +22,7 @@ float division(int a, int b) {
 
 int main(void) {
     int x = 70, y = 5;
+    print("abdellah");
 
     printf("=== Calculatrice basique ===\n\n");
     printf("Valeurs initiales: x = %d, y = %d\n\n", x, y);
